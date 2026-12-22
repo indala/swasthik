@@ -4,7 +4,7 @@ import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
 
 export function Hero() {
   const heroWhatsApp = buildWhatsAppUrl(
-    `Hi ${STORE_INFO.owner}, I'd like to order dry fruits from ${STORE_INFO.name} ${STORE_INFO.subtitle}, Gajuwaka.`
+    `Hi, I'd like to order dry fruits from ${STORE_INFO.name} ${STORE_INFO.subtitle}, Gajuwaka.`
   );
 
   return (
@@ -18,13 +18,6 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:py-16 lg:py-20">
         {/* Left: Brand Story & Direct Local CTAs */}
         <div className="md:col-span-6 lg:col-span-6">
-          <p
-            lang="te"
-            className="mb-3 font-telugu text-base font-medium text-[#F3D06B] sm:text-lg"
-          >
-            {STORE_INFO.teluguName}
-          </p>
-
           <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#FDFBF2] sm:text-5xl lg:text-6xl">
             Handpicked Dry Fruits &amp; Nuts in{" "}
             <span className="text-[#F3D06B]">Gajuwaka</span>
@@ -52,7 +45,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0A4A26]/70 px-6 py-3.5 text-sm font-semibold text-[#FDFBF2] transition-colors hover:border-[#F3D06B] hover:bg-[#0A4A26]"
             >
               <Phone className="h-4 w-4 text-[#F3D06B]" />
-              <span>Call {STORE_INFO.owner}: {STORE_INFO.primaryPhone}</span>
+              <span>Call Us: {STORE_INFO.primaryPhone}</span>
             </a>
           </div>
 
@@ -85,14 +78,6 @@ export function Hero() {
                   className="object-cover"
                 />
               </div>
-            </div>
-
-            {/* Subtle grounded store badge */}
-            <div className="mt-3 flex items-center justify-between rounded-xl border border-[#D4AF37]/30 bg-[#0A4A26]/90 px-4 py-2.5 text-xs text-[#FDFBF2]/90">
-              <span className="font-medium text-[#F3D06B]">
-                6 Signature Varieties
-              </span>
-              <span>250g · 500g · 1kg · Festive Boxes</span>
             </div>
           </div>
         </div>

@@ -24,7 +24,6 @@
   --color-walnut-warm: var(--walnut-warm);
   --font-display: var(--font-display), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, sans-serif;
-  --font-telugu: var(--font-telugu), sans-serif;
 }
 
 @keyframes animationIn {
@@ -50,6 +49,123 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Splash Screen Sequence */
+@keyframes splashSwastikSpinStop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-180deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.06) rotate(335deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) rotate(360deg);
+  }
+  100% {
+    opacity: 0.42;
+    transform: scale(1.08) rotate(360deg);
+  }
+}
+
+@keyframes splashGaneshZScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.22);
+    filter: blur(6px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes splashWordmarkRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashLineExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashHaloPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.splash-swastik {
+  animation: splashSwastikSpinStop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-ganesh {
+  opacity: 0;
+  animation: splashGaneshZScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+}
+
+.splash-wordmark {
+  opacity: 0;
+  animation: splashWordmarkRise 0.7s ease-out 1.85s forwards;
+}
+
+.splash-line {
+  opacity: 0;
+  animation: splashLineExpand 0.6s ease-out 2.0s forwards;
+}
+
+.splash-subtitle {
+  opacity: 0;
+  animation: splashWordmarkRise 0.65s ease-out 2.1s forwards;
+}
+
+.splash-halo {
+  opacity: 0;
+  animation: splashHaloPulse 1.2s ease-out 1.15s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-swastik,
+  .splash-ganesh,
+  .splash-wordmark,
+  .splash-line,
+  .splash-subtitle,
+  .splash-halo {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

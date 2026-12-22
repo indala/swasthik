@@ -36,8 +36,7 @@ export function ProductCatalog() {
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#1A1A14]/75 sm:text-base">
               Pick your preferred pack size below and tap to ask today&apos;s
-              rate or place an order directly with {STORE_INFO.owner} on
-              WhatsApp.
+              rate or place an order directly with us on WhatsApp.
             </p>
           </div>
 
@@ -94,7 +93,7 @@ export function ProductCatalog() {
         <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.12s_both] mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => {
             const orderLink = buildWhatsAppUrl(
-              `Hi ${STORE_INFO.owner}, please share today's rate and availability for ${selectedPack} of ${product.name} (${product.localName}) at ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
+              `Hi, please share today's rate and availability for ${selectedPack} of ${product.name} (${product.localName}) at ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
             );
 
             return (
@@ -141,21 +140,12 @@ export function ProductCatalog() {
                     ))}
                   </ul>
 
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#F5EBD0] pt-4">
-                    <div>
-                      <span className="block text-[11px] font-medium uppercase tracking-wider text-[#6E3F1D]">
-                        Selected Pack
-                      </span>
-                      <span className="text-sm font-bold text-[#053319]">
-                        {selectedPack} · Today&apos;s Rate
-                      </span>
-                    </div>
-
+                  <div className="mt-auto border-t border-[#F5EBD0] pt-4">
                     <a
                       href={orderLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#053319] px-4 py-2 text-xs font-semibold text-[#F3D06B] transition-colors hover:bg-[#0A4A26]"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#053319] px-4 py-2.5 text-xs font-semibold text-[#F3D06B] transition-colors hover:bg-[#0A4A26]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>Ask / Order</span>

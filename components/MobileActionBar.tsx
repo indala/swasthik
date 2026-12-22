@@ -3,7 +3,7 @@ import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
 
 export function MobileActionBar() {
   const quickWhatsApp = buildWhatsAppUrl(
-    `Hi ${STORE_INFO.owner}, I'd like to order from ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
+    `Hi, I'd like to order from ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
   );
 
   return (
@@ -14,7 +14,7 @@ export function MobileActionBar() {
           className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0A4A26] py-2.5 text-xs font-bold text-[#FDFBF2]"
         >
           <Phone className="h-3.5 w-3.5 text-[#F3D06B]" />
-          <span>Call {STORE_INFO.owner}</span>
+          <span>Call Us</span>
         </a>
         <a
           href={quickWhatsApp}

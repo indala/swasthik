@@ -10,7 +10,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const quickWhatsApp = buildWhatsAppUrl(
-    `Hi ${STORE_INFO.owner}, I'd like to know today's prices at ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
+    `Hi, I'd like to know today's prices at ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
   );
 
   return (

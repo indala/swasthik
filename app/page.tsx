@@ -1,4 +1,5 @@
 import { ScrollAnimator } from "@/components/ScrollAnimator";
+import { SplashScreen } from "@/components/SplashScreen";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ProductCatalog } from "@/components/ProductCatalog";
@@ -10,6 +11,7 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 export default function HomePage() {
   return (
     <>
+      <SplashScreen />
       <ScrollAnimator />
       <Navbar />
       <main className="flex-1">

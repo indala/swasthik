@@ -3,7 +3,7 @@ import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
 
 export function VisitSection() {
   const visitWhatsApp = buildWhatsAppUrl(
-    `Hi ${STORE_INFO.owner}, I'd like directions or store details for ${STORE_INFO.name} ${STORE_INFO.subtitle} in Gajuwaka.`
+    `Hi, I'd like directions or store details for ${STORE_INFO.name} ${STORE_INFO.subtitle} in Gajuwaka.`
   );
 
   return (
@@ -15,13 +15,7 @@ export function VisitSection() {
         <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.05s_both] grid gap-8 rounded-2xl border border-[#D4AF37]/35 bg-[#0A4A26]/75 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
           {/* Store Address & Hours */}
           <div className="lg:col-span-7">
-            <p
-              lang="te"
-              className="font-telugu text-sm font-medium text-[#F3D06B]"
-            >
-              {STORE_INFO.teluguName}
-            </p>
-            <h2 className="mt-1.5 font-display text-3xl font-bold text-[#FDFBF2] sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-[#FDFBF2] sm:text-4xl">
               Visit Our Gajuwaka Store
             </h2>
 
@@ -53,7 +47,7 @@ export function VisitSection() {
                 className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 px-5 py-2.5 text-xs font-semibold text-[#FDFBF2] transition-colors hover:border-[#F3D06B] hover:bg-[#053319]"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#F3D06B]" />
-                <span>Message {STORE_INFO.owner}</span>
+                <span>Message Us</span>
               </a>
             </div>
           </div>
@@ -64,7 +58,7 @@ export function VisitSection() {
               Direct Orders &amp; Inquiries
             </p>
             <p className="mt-1 font-display text-2xl font-bold text-[#FDFBF2]">
-              Speak with {STORE_INFO.owner}
+              Speak with Us
             </p>
             <p className="mt-1 text-xs text-[#FDFBF2]/75">
               Call or WhatsApp for today&apos;s rates, home delivery in
@@ -99,6 +93,18 @@ export function VisitSection() {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* Embedded Google Map */}
+        <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.1s_both] mt-6 overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#0A4A26]/75 shadow-lg">
+          <iframe
+            title="Swasthik Dry Fruits and Nuts location on Google Maps"
+            src={STORE_INFO.mapsEmbedUrl}
+            className="h-[320px] w-full border-0 sm:h-[380px]"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
         </div>
 
         {/* Bottom Copyright */}

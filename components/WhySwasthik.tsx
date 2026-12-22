@@ -23,7 +23,7 @@ const PILLARS = [
     icon: MapPin,
     title: "Neighborhood Trust",
     description:
-      "Walk into our Kanithi Road store or message Lokesh directly for fast local pickup and Gajuwaka orders.",
+      "Walk into our Kanithi Road store or message us directly for fast local pickup and Gajuwaka orders.",
   },
 ];
 

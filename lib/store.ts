@@ -1,15 +1,14 @@
 export const STORE_INFO = {
   name: "Swasthik",
   subtitle: "Dry Fruits & Nuts",
-  teluguName: "స్వస్తిక్ డ్రై ఫ్రూట్స్ & నట్స్",
-  owner: "Lokesh",
   primaryPhone: "8639889563",
   secondaryPhone: "9959639563",
   whatsappNumber: "918639889563",
   address: "Chaitanya Nagar, Kanithi Road, Main Road, Gajuwaka, Visakhapatnam-26",
   shortAddress: "Kanithi Road, Gajuwaka, Visakhapatnam-26",
-  mapsQueryUrl:
-    "https://www.google.com/maps/search/?api=1&query=Chaitanya+Nagar+Kanithi+Road+Main+Road+Gajuwaka+Visakhapatnam+530026",
+  mapsQueryUrl: "https://maps.app.goo.gl/siKbHkV9uc58WPdV9",
+  mapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3801.3706602790276!2d83.19695687492889!3d17.67994178325805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39690fa12e8967%3A0x75a59e0ab0c7cd60!2sSwasthik%20dry%20fruits%20and%20nuts!5e0!3m2!1sen!2sin!4v1797955501569!5m2!1sen!2sin",
   hours: "Open Daily: 9:00 AM – 9:30 PM",
 } as const;
 
@@ -95,7 +94,7 @@ export const PRODUCTS: ProductItem[] = [
     grade: "Medjool & Kimia",
     image: "/images/dates.png",
     description:
-      "Soft, caramel-rich dates packed with natural iron and energy—an wholesome substitute for refined sugar.",
+      "Soft, caramel-rich dates packed with natural iron and energy—a wholesome substitute for refined sugar.",
     highlights: ["Natural energy boost", "Soft, moist texture"],
   },
 ];

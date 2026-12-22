@@ -11,7 +11,7 @@ const OCCASIONS = [
 
 export function GiftHampers() {
   const hamperWhatsApp = buildWhatsAppUrl(
-    `Hi ${STORE_INFO.owner}, I'd like to inquire about custom dry fruit gift hampers from ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
+    `Hi, I'd like to inquire about custom dry fruit gift hampers from ${STORE_INFO.name} ${STORE_INFO.subtitle}.`
   );
 
   return (
