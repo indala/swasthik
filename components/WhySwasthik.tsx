@@ -31,7 +31,7 @@ export function WhySwasthik() {
   return (
     <section id="why-swasthik" className="bg-[#F5EBD0] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.05s_both] max-w-2xl">
+        <div className="animate-on-scroll [animation:animationIn_0.4s_ease-out_0.05s_both] max-w-2xl">
           <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#6E3F1D]">
             Why Families Choose Us
           </p>
@@ -43,12 +43,12 @@ export function WhySwasthik() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
-            const delay = `${0.08 * (index + 1)}s`;
+            const delay = `${0.04 * (index + 1)}s`;
             return (
               <div
                 key={pillar.title}
                 style={{ animationDelay: delay }}
-                className="animate-on-scroll [animation:animationIn_0.65s_ease-out_both] rounded-2xl border border-[#D4AF37]/40 bg-[#FDFBF2] p-6 shadow-sm"
+                className="animate-on-scroll [animation:animationIn_0.4s_ease-out_both] rounded-2xl border border-[#D4AF37]/40 bg-[#FDFBF2] p-6 shadow-sm"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#053319] text-[#F3D06B]">
                   <Icon className="h-5 w-5" />

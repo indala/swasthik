@@ -1,5 +1,6 @@
 import { MapPin, Phone, Clock, Navigation, MessageCircle } from "lucide-react";
 import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
+import { FruitBackdrop } from "@/components/FruitBackdrop";
 
 export function VisitSection() {
   const visitWhatsApp = buildWhatsAppUrl(
@@ -11,8 +12,9 @@ export function VisitSection() {
       id="visit"
       className="border-t border-[#D4AF37]/30 bg-[#053319] pb-24 pt-16 text-[#FDFBF2] md:pb-12"
     >
+      <FruitBackdrop />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.05s_both] grid gap-8 rounded-2xl border border-[#D4AF37]/35 bg-[#0A4A26]/75 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div className="animate-on-scroll [animation:animationIn_0.4s_ease-out_0.05s_both] grid gap-8 rounded-2xl border border-[#D4AF37]/35 bg-[#0A4A26]/75 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
           {/* Store Address & Hours */}
           <div className="lg:col-span-7">
             <h2 className="font-display text-3xl font-bold text-[#FDFBF2] sm:text-4xl">
@@ -21,7 +23,7 @@ export function VisitSection() {
 
             <div className="mt-5 space-y-3.5 text-sm text-[#FDFBF2]/85">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#F3D06B]" />
+                <MapPin className="animate-on-scroll pin-drop mt-0.5 h-5 w-5 shrink-0 text-[#F3D06B]" />
                 <p className="leading-relaxed">{STORE_INFO.address}</p>
               </div>
               <div className="flex items-center gap-3">
@@ -96,7 +98,7 @@ export function VisitSection() {
         </div>
 
         {/* Embedded Google Map */}
-        <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.1s_both] mt-6 overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#0A4A26]/75 shadow-lg">
+        <div className="animate-on-scroll [animation:animationIn_0.4s_ease-out_0.1s_both] mt-6 overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#0A4A26]/75 shadow-lg">
           <iframe
             title="Swasthik Dry Fruits and Nuts location on Google Maps"
             src={STORE_INFO.mapsEmbedUrl}

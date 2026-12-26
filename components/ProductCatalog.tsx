@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   MessageCircle,
@@ -34,6 +34,7 @@ const FILTER_CATEGORIES: FilterCategory[] = [
   "Seeds",
   "Berries",
   "Chocolates",
+  "Mixes & Jars",
 ];
 
 const PACK_SHORT_LABEL: Record<PackSize, string> = {
@@ -48,7 +49,17 @@ function makeBagKey(productId: string, packSize: PackSize): string {
 }
 
 export function ProductCatalog() {
-  const [category, setCategory] = useState<FilterCategory>("All");
+  const [category, setCategory] = useState<FilterCategory | "Pick">("All");
+  const [pick, setPick] = useState<{ label: string; ids: string[] }>({ label: "", ids: [] });
+
+  useEffect(() => {
+    const onPick = (event: Event) => {
+      setPick((event as CustomEvent<{ label: string; ids: string[] }>).detail);
+      setCategory("Pick");
+    };
+    window.addEventListener("swasthik:pick", onPick);
+    return () => window.removeEventListener("swasthik:pick", onPick);
+  }, []);
   const [selectedPacks, setSelectedPacks] = useState<Record<string, PackSize>>(
     () =>
       Object.fromEntries(PRODUCTS.map((p) => [p.id, "500g" as PackSize]))
@@ -57,7 +68,9 @@ export function ProductCatalog() {
   const [isBagOpen, setIsBagOpen] = useState(false);
 
   const filteredProducts =
-    category === "All"
+    category === "Pick"
+      ? PRODUCTS.filter((item) => pick.ids.includes(item.id))
+      : category === "All"
       ? PRODUCTS
       : PRODUCTS.filter((item) => item.category === category);
 
@@ -128,13 +141,14 @@ export function ProductCatalog() {
     Seeds: PRODUCTS.filter((p) => p.category === "Seeds").length,
     Berries: PRODUCTS.filter((p) => p.category === "Berries").length,
     Chocolates: PRODUCTS.filter((p) => p.category === "Chocolates").length,
+    "Mixes & Jars": PRODUCTS.filter((p) => p.category === "Mixes & Jars").length,
   };
 
   return (
     <section id="collection" className="relative bg-[#FDFBF2] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.05s_both] flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="animate-on-scroll [animation:animationIn_0.4s_ease-out_0.05s_both] flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#6E3F1D]">
               Our Range
@@ -198,6 +212,15 @@ export function ProductCatalog() {
           </div>
         </div>
 
+        {category === "Pick" && (
+          <p role="status" className="mt-6 text-sm font-semibold text-[#053319]">
+            Showing: {pick.label}.{" "}
+            <button type="button" onClick={() => setCategory("All")} className="underline">
+              Show all
+            </button>
+          </p>
+        )}
+
         {/* Product Grid */}
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product, i) => {
@@ -212,8 +235,8 @@ export function ProductCatalog() {
             return (
               <div
                 key={`${category}-${product.id}`}
-                style={{ animationDelay: `${(i % 3) * 0.15}s` }}
-                className="animate-on-scroll [animation:animationIn_0.7s_ease-out_both] grid"
+                style={{ animationDelay: `${(i % 3) * 0.06}s` }}
+                className="animate-on-scroll [animation:animationIn_0.4s_ease-out_both] grid"
               >
               <article
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-[#D4AF37]/80 hover:shadow-lg"

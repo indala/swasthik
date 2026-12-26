@@ -14,8 +14,8 @@ interface ScrollAnimatorProps {
  */
 export function ScrollAnimator({
   once = true,
-  threshold = 0.12,
-  rootMargin = "0px 0px -6% 0px",
+  threshold = 0,
+  rootMargin = "0px 0px 12% 0px",
 }: ScrollAnimatorProps) {
   useEffect(() => {
     const intersectionObserver = new IntersectionObserver(

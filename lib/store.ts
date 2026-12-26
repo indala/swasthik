@@ -27,7 +27,8 @@ export type ProductCategory =
   | "Dried Fruits"
   | "Seeds"
   | "Berries"
-  | "Chocolates";
+  | "Chocolates"
+  | "Mixes & Jars";
 
 export interface ProductItem {
   id: string;
@@ -208,5 +209,16 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Rich dark chocolate bites topped with almonds and pistachios, made without added refined sugar.",
     highlights: ["No added sugar", "With roasted nuts"],
+  },
+  {
+    id: "mixed-dry-fruits-jar",
+    name: "Mixed Dry Fruits & Nuts Jar",
+    localName: "Assorted Jar",
+    category: "Mixes & Jars",
+    grade: "Ready-to-Eat Jar",
+    image: "/images/mixed-dry-fruits-jar.jpg",
+    description:
+      "Airtight jar packed with almonds, cashews, pistachios, walnuts, raisins, berries, and pumpkin seeds.",
+    highlights: ["Ready to gift or snack", "Freshly packed assortment"],
   },
 ];

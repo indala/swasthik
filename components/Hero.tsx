@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { MapPin, Phone, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
+import { FruitBackdrop } from "@/components/FruitBackdrop";
 
 export function Hero() {
   const heroWhatsApp = buildWhatsAppUrl(
@@ -9,6 +10,8 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-[radial-gradient(circle_at_75%_38%,#0A4A26_0%,#053319_52%,#021D0E_100%)] text-[#FDFBF2]">
+      <FruitBackdrop />
+
       {/* Subtle warm gold atmospheric glow behind the signature bowl */}
       <div
         aria-hidden="true"
@@ -30,9 +33,12 @@ export function Hero() {
           </div>
 
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-[#FDFBF2] sm:text-5xl lg:text-[3.75rem]">
-            Handpicked Dry Fruits &amp; Nuts in{" "}
-            <span className="bg-gradient-to-r from-[#FFF4C2] via-[#F3D06B] to-[#D4AF37] bg-clip-text text-transparent">
+            <span className="hero-line">Handpicked Dry Fruits</span>
+            <span className="hero-line">
+            &amp; Nuts in{" "}
+            <span className="hero-glint bg-clip-text text-transparent">
               Gajuwaka
+            </span>
             </span>
           </h1>
 
@@ -43,11 +49,15 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#choose" className="rounded-full bg-[#D4AF37] px-6 py-3.5 text-sm font-bold text-[#053319] shadow-lg shadow-black/30 hover:bg-[#F3D06B]">
+              See what&apos;s fresh
+            </a>
             <a
               href={heroWhatsApp}
+              data-order="whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3.5 text-sm font-bold text-[#053319] shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5 hover:bg-[#F3D06B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D06B]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 px-6 py-3.5 text-sm font-semibold text-[#FDFBF2] transition-all hover:-translate-y-0.5 hover:border-[#F3D06B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D06B]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Order on WhatsApp</span>

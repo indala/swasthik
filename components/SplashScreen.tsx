@@ -5,8 +5,8 @@ import Image from "next/image";
 import { PRODUCTS, STORE_INFO } from "@/lib/store";
 import { BrandMark } from "@/components/BrandMark";
 
-const SPLASH_FADE_START_MS = 4300;
-const SPLASH_UNMOUNT_MS = 4950;
+const SPLASH_FADE_START_MS = 3300;
+const SPLASH_UNMOUNT_MS = 3950;
 
 const GOLD_DUST = [
   { left: "16%", top: "76%", size: "h-1 w-1", delay: "0.2s", dur: "3.4s" },
@@ -243,9 +243,9 @@ export function SplashScreen() {
             ))}
           </svg>
 
-          {/* The six signature products around the emblem */}
+          {/* Every product gets its own place in the ring around the emblem */}
           {PRODUCTS.map((product, i) => {
-            const angle = ((i * 60 - 60) * Math.PI) / 180;
+            const angle = (((i * 360) / PRODUCTS.length - 90) * Math.PI) / 180;
             return (
               <div
                 key={product.id}
@@ -253,7 +253,7 @@ export function SplashScreen() {
                 style={{
                   left: `${(50 + 47 * Math.cos(angle)).toFixed(2)}%`,
                   top: `${(50 + 47 * Math.sin(angle)).toFixed(2)}%`,
-                  animationDelay: `${1.4 + i * 0.14}s`,
+                  animationDelay: `${1.4 + i * 0.1}s`,
                 }}
                 className="splash-product absolute z-30 h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-[#F3D06B] shadow-[0_0_14px_rgba(243,208,107,0.45)] sm:h-14 sm:w-14"
               >
