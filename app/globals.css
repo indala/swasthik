@@ -526,3 +526,16 @@ body:has(dialog[open]) { overflow: hidden; }
     zoom: clamp(0.5, min(tan(atan2(100vw, 390px)), tan(atan2(100svh, 660px))), 3.3);
   }
 }
+
+/* 2xl and up: widen the content and scale it with the screen, so it keeps about 89% of the width */
+@media (min-width: 1536px) {
+  :root { --page-zoom: 1.07; }
+  main .max-w-6xl, body > header .max-w-6xl, body > footer .max-w-6xl { max-width: 80rem; }
+  main, body > header, body > footer { zoom: var(--page-zoom); }
+  .product-sheet { max-height: calc(90dvh / var(--page-zoom)); }
+}
+@supports (zoom: tan(atan2(1px, 1px))) {
+  @media (min-width: 1536px) {
+    :root { --page-zoom: clamp(1, tan(atan2(100vw, 1440px)), 2.4); }
+  }
+}
