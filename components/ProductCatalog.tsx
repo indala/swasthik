@@ -20,11 +20,21 @@ import {
   buildWhatsAppUrl,
   buildOrderBagWhatsAppUrl,
   type PackSize,
+  type ProductCategory,
   type ProductItem,
   type OrderBagItem,
 } from "@/lib/store";
 
-type FilterCategory = "All" | "Nuts" | "Dried Fruits";
+type FilterCategory = "All" | ProductCategory;
+
+const FILTER_CATEGORIES: FilterCategory[] = [
+  "All",
+  "Nuts",
+  "Dried Fruits",
+  "Seeds",
+  "Berries",
+  "Chocolates",
+];
 
 const PACK_SHORT_LABEL: Record<PackSize, string> = {
   "250g": "250g",
@@ -115,6 +125,9 @@ export function ProductCatalog() {
     All: PRODUCTS.length,
     Nuts: PRODUCTS.filter((p) => p.category === "Nuts").length,
     "Dried Fruits": PRODUCTS.filter((p) => p.category === "Dried Fruits").length,
+    Seeds: PRODUCTS.filter((p) => p.category === "Seeds").length,
+    Berries: PRODUCTS.filter((p) => p.category === "Berries").length,
+    Chocolates: PRODUCTS.filter((p) => p.category === "Chocolates").length,
   };
 
   return (
@@ -145,14 +158,14 @@ export function ProductCatalog() {
             <div
               role="group"
               aria-label="Filter by category"
-              className="inline-flex rounded-full border border-[#D4AF37]/40 bg-[#F5EBD0]/75 p-1"
+              className="flex flex-wrap gap-1.5 rounded-2xl border border-[#D4AF37]/40 bg-[#F5EBD0]/75 p-1.5 sm:rounded-full"
             >
-              {(["All", "Nuts", "Dried Fruits"] as const).map((cat) => (
+              {FILTER_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                     category === cat
                       ? "bg-[#053319] text-[#F3D06B] shadow-sm"
                       : "text-[#1A1A14]/80 hover:text-[#053319]"

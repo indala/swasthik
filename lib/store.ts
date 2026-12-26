@@ -22,11 +22,18 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export type ProductCategory =
+  | "Nuts"
+  | "Dried Fruits"
+  | "Seeds"
+  | "Berries"
+  | "Chocolates";
+
 export interface ProductItem {
   id: string;
   name: string;
   localName: string;
-  category: "Nuts" | "Dried Fruits";
+  category: ProductCategory;
   grade: string;
   image: string;
   description: string;
@@ -124,5 +131,82 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Soft, naturally sweet dates with a rich texture for daily energy and sweets.",
     highlights: ["Naturally sweet", "Freshly packed"],
+  },
+  {
+    id: "anjeer",
+    name: "Anjeer",
+    localName: "Dried Figs",
+    category: "Dried Fruits",
+    grade: "Whole Flat Rounds",
+    image: "/images/anjeer.jpg",
+    description:
+      "Soft, honey-sweet dried figs strung and graded for soaking, desserts, and daily snacking.",
+    highlights: ["Soft & chewy texture", "Naturally sweet"],
+  },
+  {
+    id: "pumpkin-seeds",
+    name: "Pumpkin Seeds",
+    localName: "Kaddu Beej",
+    category: "Seeds",
+    grade: "Raw Green Pepitas",
+    image: "/images/pumpkin-seeds.jpg",
+    description:
+      "Clean, hulled green pumpkin seeds with a mild nutty crunch for salads, trail mixes, and snacking.",
+    highlights: ["Ready to eat", "Hulled & clean"],
+  },
+  {
+    id: "sunflower-seeds",
+    name: "Sunflower Seeds",
+    localName: "Surajmukhi Beej",
+    category: "Seeds",
+    grade: "Raw Hulled Kernels",
+    image: "/images/sunflower-seeds.jpg",
+    description:
+      "Plump, shell-free sunflower seed kernels for breakfast bowls, baking, and roasted mixes.",
+    highlights: ["Shell-free kernels", "Mild nutty taste"],
+  },
+  {
+    id: "watermelon-seeds",
+    name: "Watermelon Seeds",
+    localName: "Magaj / Tarbooz Beej",
+    category: "Seeds",
+    grade: "Peeled White Kernels",
+    image: "/images/watermelon-seeds.jpg",
+    description:
+      "Flat, ivory-white peeled watermelon seeds widely used in gravies, sweets, and seed mixes.",
+    highlights: ["Cleanly peeled", "Ideal for cooking & sweets"],
+  },
+  {
+    id: "muskmelon-seeds",
+    name: "Muskmelon Seeds",
+    localName: "Kharbuja Beej",
+    category: "Seeds",
+    grade: "Peeled Whole Kernels",
+    image: "/images/muskmelon-seeds.jpg",
+    description:
+      "Slender, cream-white muskmelon seeds for traditional sweets, kheer, thandai, and daily mixes.",
+    highlights: ["Clean whole kernels", "No added salt"],
+  },
+  {
+    id: "berries",
+    name: "Mixed Berries",
+    localName: "Dried Berries",
+    category: "Berries",
+    grade: "Cranberry & Blueberry Mix",
+    image: "/images/berries.jpg",
+    description:
+      "Sweet-tart dried cranberries, blueberries, and blackberries for snacking, oats, and baking.",
+    highlights: ["Sweet & tangy mix", "Ready to eat"],
+  },
+  {
+    id: "sugar-free-chocolates",
+    name: "Sugar-Free Chocolates",
+    localName: "Dark Nut Bites",
+    category: "Chocolates",
+    grade: "No Added Sugar",
+    image: "/images/sugar-free-chocolates.jpg",
+    description:
+      "Rich dark chocolate bites topped with almonds and pistachios, made without added refined sugar.",
+    highlights: ["No added sugar", "With roasted nuts"],
   },
 ];
