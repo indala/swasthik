@@ -1,5 +1,6 @@
 import { Phone, MessageCircle } from "lucide-react";
 import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
+import { BrandMark } from "@/components/BrandMark";
 
 const NAV_LINKS = [
   { href: "#collection", label: "Collection" },
@@ -17,8 +18,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#D4AF37]/25 bg-[#053319]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a href="#" className="group flex items-center gap-3 focus:outline-none">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#0A4A26] text-[#F3D06B] font-display text-xl font-bold tracking-tight transition-colors group-hover:border-[#F3D06B]">
-            S
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#0A4A26] p-1 transition-colors group-hover:border-[#F3D06B]">
+            <BrandMark className="h-9 w-9" />
           </div>
           <div className="leading-tight">
             <span className="block font-display text-xl font-bold tracking-wide text-[#FDFBF2] sm:text-2xl">

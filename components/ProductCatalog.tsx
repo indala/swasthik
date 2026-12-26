@@ -148,7 +148,7 @@ export function ProductCatalog() {
                       className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#053319] px-4 py-2.5 text-xs font-semibold text-[#F3D06B] transition-colors hover:bg-[#0A4A26]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
-                      <span>Ask / Order</span>
+                      <span>Order {selectedPack} on WhatsApp</span>
                     </a>
                   </div>
                 </div>

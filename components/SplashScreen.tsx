@@ -2,315 +2,151 @@
 
 import { useEffect, useState } from "react";
 import { STORE_INFO } from "@/lib/store";
+import { BrandMark } from "@/components/BrandMark";
 
-const SPLASH_FADE_START_MS = 3350;
-const SPLASH_UNMOUNT_MS = 3950;
+const SPLASH_FADE_START_MS = 3200;
+const SPLASH_UNMOUNT_MS = 3850;
 
-function SwastikEmblem() {
+const GOLD_DUST = [
+  { left: "16%", top: "76%", size: "h-1 w-1", delay: "0.2s", dur: "3.4s" },
+  { left: "26%", top: "64%", size: "h-1.5 w-1.5", delay: "0.7s", dur: "3.8s" },
+  { left: "74%", top: "66%", size: "h-1 w-1", delay: "0.4s", dur: "3.6s" },
+  { left: "84%", top: "78%", size: "h-1.5 w-1.5", delay: "0.9s", dur: "3.2s" },
+  { left: "34%", top: "22%", size: "h-1 w-1", delay: "1.1s", dur: "3.5s" },
+  { left: "68%", top: "20%", size: "h-1 w-1", delay: "0.5s", dur: "3.9s" },
+  { left: "12%", top: "38%", size: "h-1 w-1", delay: "1.3s", dur: "3.7s" },
+  { left: "88%", top: "38%", size: "h-1 w-1", delay: "0.3s", dur: "3.5s" },
+];
+
+function CornerFiligree({ className }: { className: string }) {
   return (
     <svg
-      viewBox="0 0 240 240"
+      viewBox="0 0 48 48"
+      fill="none"
       aria-hidden="true"
-      className="h-56 w-56 sm:h-64 sm:w-64 drop-shadow-[0_0_24px_rgba(243,208,107,0.3)]"
+      className={`pointer-events-none h-9 w-9 text-[#D4AF37]/65 sm:h-11 sm:w-11 ${className}`}
+    >
+      <path
+        d="M3 45 V14 C3 7.9 7.9 3 14 3 H45"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M9 36 V16 C9 12.1 12.1 9 16 9 H36"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        opacity="0.6"
+        strokeLinecap="round"
+      />
+      <circle cx="14" cy="14" r="1.8" fill="currentColor" />
+    </svg>
+  );
+}
+
+function SacredOuterRings() {
+  return (
+    <svg
+      viewBox="0 0 360 360"
+      aria-hidden="true"
+      className="h-[20.5rem] w-[20.5rem] sm:h-[23.5rem] sm:w-[23.5rem]"
     >
       <defs>
-        <linearGradient id="swastikGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFF4C2" />
-          <stop offset="42%" stopColor="#F3D06B" />
-          <stop offset="78%" stopColor="#D4AF37" />
+        <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFF7D6" />
+          <stop offset="45%" stopColor="#F3D06B" />
           <stop offset="100%" stopColor="#9E7416" />
         </linearGradient>
       </defs>
 
-      {/* Outer sacred geometric ring with compass ticks */}
+      {/* Outer crisp hairline ring — generously clears the Swastik tips at every angle */}
       <circle
-        cx="120"
-        cy="120"
-        r="112"
+        cx="180"
+        cy="180"
+        r="168"
         fill="none"
-        stroke="url(#swastikGold)"
-        strokeWidth="1.5"
-        opacity="0.65"
+        stroke="url(#ringGold)"
+        strokeWidth="1"
+        opacity="0.48"
       />
+
+      {/* Slowly rotating dotted sacred ring */}
       <circle
-        cx="120"
-        cy="120"
-        r="104"
+        cx="180"
+        cy="180"
+        r="158"
         fill="none"
-        stroke="url(#swastikGold)"
-        strokeWidth="0.9"
-        strokeDasharray="3 7"
-        opacity="0.7"
+        stroke="url(#ringGold)"
+        strokeWidth="1.2"
+        strokeDasharray="1.8 9"
+        strokeLinecap="round"
+        opacity="0.72"
       />
-      <g stroke="url(#swastikGold)" strokeWidth="2" strokeLinecap="round" opacity="0.8">
-        <line x1="120" y1="2" x2="120" y2="14" />
-        <line x1="120" y1="226" x2="120" y2="238" />
-        <line x1="2" y1="120" x2="14" y2="120" />
-        <line x1="226" y1="120" x2="238" y2="120" />
-      </g>
 
-      {/* Ornate upright clockwise traditional Swastik */}
-      <g
-        fill="none"
-        stroke="url(#swastikGold)"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* Vertical stem + top arm (right) & bottom arm (left) */}
-        <path d="M182 48 H120 V192 H58" />
-        {/* Horizontal stem + right arm (down) & left arm (up) */}
-        <path d="M48 58 V120 H192 V182" />
-      </g>
-
-      {/* Inner fine serif bevel highlight on Swastik */}
-      <g
-        fill="none"
-        stroke="#FFF6CF"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.7"
-      >
-        <path d="M178 48 H120 V192 H62" />
-        <path d="M48 62 V120 H192 V178" />
-      </g>
-
-      {/* Graceful flared finials at the four outer tips */}
-      <g fill="url(#swastikGold)">
-        <circle cx="186" cy="48" r="4.5" />
-        <circle cx="54" cy="192" r="4.5" />
-        <circle cx="192" cy="186" r="4.5" />
-        <circle cx="48" cy="54" r="4.5" />
-      </g>
-
-      {/* Four auspicious bindu dots in the quadrants */}
-      <g fill="url(#swastikGold)">
-        <circle cx="84" cy="84" r="7.5" />
-        <circle cx="156" cy="84" r="7.5" />
-        <circle cx="156" cy="156" r="7.5" />
-        <circle cx="84" cy="156" r="7.5" />
+      {/* Four cardinal temple diamond ticks sitting cleanly outside the Swastik */}
+      <g fill="url(#ringGold)" opacity="0.88">
+        <polygon points="180,5 183.5,12 180,19 176.5,12" />
+        <polygon points="180,355 183.5,348 180,341 176.5,348" />
+        <polygon points="5,180 12,176.5 19,180 12,183.5" />
+        <polygon points="355,180 348,176.5 341,180 348,183.5" />
       </g>
     </svg>
   );
 }
 
-function GaneshMedallion() {
+function RefinedSwastikHalo() {
   return (
     <svg
-      viewBox="0 0 200 200"
+      viewBox="0 0 280 280"
       aria-hidden="true"
-      className="h-36 w-36 sm:h-40 sm:w-40 drop-shadow-[0_0_28px_rgba(243,208,107,0.5)]"
+      className="h-56 w-56 sm:h-[16.25rem] sm:w-[16.25rem] drop-shadow-[0_0_22px_rgba(243,208,107,0.3)]"
     >
       <defs>
-        <linearGradient id="ganeshGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFF6CE" />
-          <stop offset="40%" stopColor="#F3D06B" />
-          <stop offset="78%" stopColor="#D4AF37" />
-          <stop offset="100%" stopColor="#A67916" />
+        <linearGradient id="swastikHaloGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFF7D6" />
+          <stop offset="35%" stopColor="#F3D06B" />
+          <stop offset="72%" stopColor="#D4AF37" />
+          <stop offset="100%" stopColor="#9E7416" />
         </linearGradient>
-        <radialGradient id="medallionCore" cx="50%" cy="42%" r="60%">
-          <stop offset="0%" stopColor="#0C592E" />
-          <stop offset="68%" stopColor="#053319" />
-          <stop offset="100%" stopColor="#032110" />
-        </radialGradient>
       </defs>
 
-      {/* Solid emerald medallion backing so Lord Ganesh pops cleanly in Z-axis over the Swastik */}
-      <circle cx="100" cy="100" r="92" fill="url(#medallionCore)" />
-
-      {/* Ornate double gold circular crest border */}
-      <circle
-        cx="100"
-        cy="100"
-        r="91"
-        fill="none"
-        stroke="url(#ganeshGold)"
-        strokeWidth="3.2"
-      />
-      <circle
-        cx="100"
-        cy="100"
-        r="83"
-        fill="none"
-        stroke="url(#ganeshGold)"
-        strokeWidth="1.2"
-        strokeDasharray="2.5 5"
-        opacity="0.8"
-      />
-
-      {/* Side decorative royal dots */}
-      <circle cx="14" cy="100" r="2.6" fill="url(#ganeshGold)" />
-      <circle cx="186" cy="100" r="2.6" fill="url(#ganeshGold)" />
-      <circle cx="100" cy="14" r="2.6" fill="url(#ganeshGold)" />
-      <circle cx="100" cy="186" r="2.6" fill="url(#ganeshGold)" />
-
-      {/* Sculpted gold calligraphic Lord Ganesh (Vinayaka) icon */}
-      <g>
-        {/* Multi-tier royal mukut (crown) */}
-        <path
-          d="M78 58 C82 38, 118 38, 122 58"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="4.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M84 44 C88 30, 112 30, 116 44"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M92 33 C95 23, 105 23, 108 33"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-        />
-        <circle cx="100" cy="24" r="3.4" fill="url(#ganeshGold)" />
-
-        {/* Graceful broad ears framing the face */}
-        <path
-          d="M74 68 C52 60, 34 78, 42 104 C48 122, 62 126, 72 117"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="4.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M71 77 C56 72, 48 85, 53 101 C56 111, 64 114, 70 109"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity="0.72"
-        />
-        <path
-          d="M126 68 C148 60, 166 78, 158 104 C152 122, 138 126, 128 117"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="4.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M129 77 C144 72, 152 85, 147 101 C144 111, 136 114, 130 109"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity="0.72"
-        />
-
-        {/* Temple forehead contour */}
-        <path
-          d="M74 69 C76 54, 124 54, 126 69"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="4.2"
-          strokeLinecap="round"
-        />
-
-        {/* Expressive flowing trunk curving gracefully right then curling up */}
-        <path
-          d="M84 89 C82 104, 86 118, 92 132 C98 147, 108 158, 122 154 C132 151, 134 140, 126 135 C120 132, 114 137, 116 142"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="5.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {/* Secondary trunk edge curve for sculptural volume */}
-        <path
-          d="M116 89 C118 103, 114 114, 107 125 C103 132, 104 140, 110 144"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-
-        {/* Single curved ivory-gold tusk (Ekadanta) */}
-        <path
-          d="M86 114 C78 122, 71 124, 65 123 C72 128, 82 127, 89 120 Z"
-          fill="url(#ganeshGold)"
-        />
-        {/* Smaller broken right tusk hint */}
-        <path
-          d="M115 113 C121 117, 124 119, 126 118"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-        />
-
-        {/* Serene lotus eyes & brows */}
-        <path
-          d="M78 82 Q86 76 93 82"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M107 82 Q114 76 122 82"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M81 88 Q86.5 92 92 88"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M108 88 Q113.5 92 119 88"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-
-        {/* Sacred vibhuti + vermilion tilak on the forehead */}
-        <path
-          d="M89 65 Q100 71 111 65"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M91 70 Q100 76 109 70"
-          fill="none"
-          stroke="url(#ganeshGold)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          opacity="0.85"
-        />
-        <path
-          d="M100 58 L100 66"
-          stroke="#E4572E"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <circle cx="100" cy="70.5" r="2.2" fill="#E4572E" />
+      {/* Tapered traditional upright clockwise Swastik */}
+      <g fill="url(#swastikHaloGold)">
+        {/* Top arm (extends right) */}
+        <path d="M133 140 V44 C133 36 137 32 145 32 H208 C216 32 223 28 228 22 C224 37 215 45 202 45 H147 V140 Z" />
+        {/* Right arm (extends down) */}
+        <path d="M140 133 H236 C244 133 248 137 248 145 V208 C248 216 252 223 258 228 C243 224 235 215 235 202 V147 H140 Z" />
+        {/* Bottom arm (extends left) */}
+        <path d="M147 140 V236 C147 244 143 248 135 248 H72 C64 248 57 252 52 258 C56 243 65 235 78 235 H133 V140 Z" />
+        {/* Left arm (extends up) */}
+        <path d="M140 147 H44 C36 147 32 143 32 135 V72 C32 64 28 57 22 52 C37 56 45 65 45 78 V133 H140 Z" />
       </g>
 
-      {/* Bottom auspicious lotus flourish */}
-      <path
-        d="M82 167 Q100 176 118 167"
+      {/* Subtle specular center spine line */}
+      <g
         fill="none"
-        stroke="url(#ganeshGold)"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <circle cx="100" cy="172" r="2" fill="url(#ganeshGold)" />
+        stroke="#FFF9DC"
+        strokeWidth="1"
+        strokeLinejoin="round"
+        opacity="0.58"
+      >
+        <path d="M140 140 V38.5 H204" />
+        <path d="M140 140 H241.5 V204" />
+        <path d="M140 140 V241.5 H76" />
+        <path d="M140 140 H38.5 V76" />
+      </g>
+
+      {/* Four auspicious bindu dots — floating cleanly in each open quadrant */}
+      <g fill="url(#swastikHaloGold)" className="splash-fade-bindu">
+        <circle cx="71" cy="71" r="5.2" />
+        <circle cx="209" cy="71" r="5.2" />
+        <circle cx="209" cy="209" r="5.2" />
+        <circle cx="71" cy="209" r="5.2" />
+        <circle cx="71" cy="71" r="9.2" fill="none" stroke="url(#swastikHaloGold)" strokeWidth="0.7" opacity="0.55" />
+        <circle cx="209" cy="71" r="9.2" fill="none" stroke="url(#swastikHaloGold)" strokeWidth="0.7" opacity="0.55" />
+        <circle cx="209" cy="209" r="9.2" fill="none" stroke="url(#swastikHaloGold)" strokeWidth="0.7" opacity="0.55" />
+        <circle cx="71" cy="209" r="9.2" fill="none" stroke="url(#swastikHaloGold)" strokeWidth="0.7" opacity="0.55" />
+      </g>
     </svg>
   );
 }
@@ -343,49 +179,86 @@ export function SplashScreen() {
   return (
     <div
       role="status"
-      aria-label="Swasthik Dry Fruits & Nuts welcome animation"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#053319] px-6 text-center transition-opacity duration-600 ease-out ${
-        phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
+      aria-live="polite"
+      aria-label="Swasthik Dry Fruits & Nuts welcome screen"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_42%,#0B4F28_0%,#053319_52%,#021D0E_100%)] px-6 text-center transition-all duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        phase === "fading"
+          ? "pointer-events-none scale-[1.04] opacity-0"
+          : "opacity-100"
       }`}
     >
-      {/* Subtle emerald + gold ambient halo */}
+      {/* Layered breathing warm gold radial glow behind the emblem */}
       <div
         aria-hidden="true"
-        className="splash-halo pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(243,208,107,0.22),rgba(10,74,38,0.45)_36%,transparent_70%)]"
+        className="splash-aura pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_43%,rgba(243,208,107,0.22),rgba(10,74,38,0.28)_34%,transparent_64%)]"
       />
 
-      {/* Decorative thin gold inner frame */}
+      {/* Subtle floating gold dust motes */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {GOLD_DUST.map((mote, i) => (
+          <span
+            key={i}
+            style={{
+              left: mote.left,
+              top: mote.top,
+              animationDelay: mote.delay,
+              animationDuration: mote.dur,
+            }}
+            className={`splash-mote absolute ${mote.size} rounded-full bg-[#F3D06B] shadow-[0_0_8px_rgba(243,208,107,0.9)]`}
+          />
+        ))}
+      </div>
+
+      {/* Royal gift-box hairline frame with 4 gold corner filigree flourishes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-2xl border border-[#D4AF37]/25 sm:inset-6"
+        className="pointer-events-none absolute inset-4 rounded-2xl border border-[#D4AF37]/25 sm:inset-7"
       />
+      <CornerFiligree className="absolute left-3.5 top-3.5 sm:left-6.5 sm:top-6.5" />
+      <CornerFiligree className="absolute right-3.5 top-3.5 rotate-90 sm:right-6.5 sm:top-6.5" />
+      <CornerFiligree className="absolute bottom-3.5 right-3.5 rotate-180 sm:bottom-6.5 sm:right-6.5" />
+      <CornerFiligree className="absolute bottom-3.5 left-3.5 -rotate-90 sm:bottom-6.5 sm:left-6.5" />
 
-      {/* Center Choreographed Composition */}
+      {/* Center Choreographed Stage */}
       <div className="relative z-10 flex flex-col items-center">
-        {/* Layered Z-axis stage: Swastik spins behind (z-10), Lord Ganesh scales in front (z-20) */}
-        <div className="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
-          <div className="splash-swastik absolute inset-0 z-10 flex items-center justify-center">
-            <SwastikEmblem />
+        <div className="relative flex h-[20.5rem] w-[20.5rem] items-center justify-center sm:h-[23.5rem] sm:w-[23.5rem]">
+          {/* Outer slowly orbiting sacred compass ring */}
+          <div className="splash-outer-ring absolute inset-0 z-0 flex items-center justify-center">
+            <SacredOuterRings />
           </div>
 
-          <div className="splash-ganesh relative z-20 flex items-center justify-center">
-            <GaneshMedallion />
+          {/* Crisp tapered Swastik spinning cleanly into upright lock */}
+          <div className="splash-swastik absolute inset-0 z-10 flex items-center justify-center">
+            <RefinedSwastikHalo />
+          </div>
+
+          {/* Elevated emerald-and-gold Ganesh medallion with metallic sheen sweep */}
+          <div className="splash-ganesh relative z-20 flex h-[8.5rem] w-[8.5rem] items-center justify-center overflow-hidden rounded-full border-2 border-[#F3D06B] bg-[radial-gradient(circle_at_50%_38%,#0D5F31_0%,#053319_70%,#032110_100%)] shadow-[0_0_38px_rgba(243,208,107,0.42),0_0_0_4.5px_rgba(5,51,25,0.94),0_0_0_6px_rgba(212,175,55,0.48)] sm:h-[9.5rem] sm:w-[9.5rem]">
+            <BrandMark animated compact className="h-[7.75rem] w-[7.75rem] sm:h-[8.75rem] sm:w-[8.75rem]" />
+            <div
+              aria-hidden="true"
+              className="splash-medallion-sheen pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(115deg,transparent_25%,rgba(255,247,214,0.36)_50%,transparent_75%)]"
+            />
           </div>
         </div>
 
-        {/* Swasthik & Dry Fruits & Nuts reveal below */}
-        <div className="mt-5 flex flex-col items-center">
-          <h2 className="splash-wordmark bg-gradient-to-b from-[#FFF4C2] via-[#F3D06B] to-[#C89B26] bg-clip-text font-display text-5xl font-bold tracking-wide text-transparent sm:text-6xl">
+        {/* Wordmark reveal below */}
+        <div className="mt-2 flex flex-col items-center">
+          <h2 className="splash-wordmark splash-shimmer-text font-display text-5xl font-bold tracking-wide sm:text-6xl">
             {STORE_INFO.name}
           </h2>
 
           <div
             aria-hidden="true"
-            className="splash-line my-3 h-[2px] w-44 origin-center rounded-full bg-gradient-to-r from-transparent via-[#F3D06B] to-transparent sm:w-56"
+            className="splash-rule my-3 h-[1.5px] w-44 origin-center rounded-full bg-gradient-to-r from-transparent via-[#F3D06B] to-transparent sm:w-56"
           />
 
-          <p className="splash-subtitle text-xs font-semibold tracking-[0.28em] uppercase text-[#FDFBF2]/90 sm:text-sm">
+          <p className="splash-subtitle text-xs font-semibold tracking-[0.28em] uppercase text-[#FDFBF2]/92 sm:text-sm">
             {STORE_INFO.subtitle}
+          </p>
+
+          <p className="splash-location mt-2 text-[11px] tracking-[0.2em] uppercase text-[#F3D06B]/85">
+            Gajuwaka, Visakhapatnam
           </p>
         </div>
       </div>

@@ -74,7 +74,7 @@ export function VisitSection() {
                   <Phone className="h-4 w-4 text-[#F3D06B]" />
                   <span>Primary / WhatsApp</span>
                 </span>
-                <span className="font-mono text-[#F3D06B]">
+                <span className="font-semibold tabular-nums tracking-wide text-[#F3D06B]">
                   {STORE_INFO.primaryPhone}
                 </span>
               </a>
@@ -87,7 +87,7 @@ export function VisitSection() {
                   <Phone className="h-4 w-4 text-[#F3D06B]" />
                   <span>Alternate Number</span>
                 </span>
-                <span className="font-mono text-[#F3D06B]">
+                <span className="font-semibold tabular-nums tracking-wide text-[#F3D06B]">
                   {STORE_INFO.secondaryPhone}
                 </span>
               </a>

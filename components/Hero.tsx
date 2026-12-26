@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MapPin, Phone, MessageCircle, ShieldCheck } from "lucide-react";
+import { MapPin, Phone, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { STORE_INFO, buildWhatsAppUrl } from "@/lib/store";
 
 export function Hero() {
@@ -8,19 +8,32 @@ export function Hero() {
   );
 
   return (
-    <section className="relative overflow-hidden bg-[#053319] text-[#FDFBF2]">
-      {/* Subtle radial emerald depth + top gold hairline */}
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_75%_38%,#0A4A26_0%,#053319_52%,#021D0E_100%)] text-[#FDFBF2]">
+      {/* Subtle warm gold atmospheric glow behind the signature bowl */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(212,175,55,0.14),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_40%,rgba(243,208,107,0.16),transparent_48%)]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:py-16 lg:py-20">
+      {/* Bottom gold hairline separator */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"
+      />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-20 lg:py-24">
         {/* Left: Brand Story & Direct Local CTAs */}
         <div className="md:col-span-6 lg:col-span-6">
-          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#FDFBF2] sm:text-5xl lg:text-6xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#0A4A26]/70 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F3D06B]">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Fresh Harvest, Gajuwaka</span>
+          </div>
+
+          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-[#FDFBF2] sm:text-5xl lg:text-[3.75rem]">
             Handpicked Dry Fruits &amp; Nuts in{" "}
-            <span className="text-[#F3D06B]">Gajuwaka</span>
+            <span className="bg-gradient-to-r from-[#FFF4C2] via-[#F3D06B] to-[#D4AF37] bg-clip-text text-transparent">
+              Gajuwaka
+            </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#FDFBF2]/85 sm:text-lg">
@@ -29,12 +42,12 @@ export function Hero() {
             with honest weights for daily nutrition and grand celebrations.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href={heroWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3.5 text-sm font-bold text-[#053319] shadow-lg shadow-black/25 transition-all hover:bg-[#F3D06B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D06B]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3.5 text-sm font-bold text-[#053319] shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5 hover:bg-[#F3D06B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D06B]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Order on WhatsApp</span>
@@ -42,17 +55,17 @@ export function Hero() {
 
             <a
               href={`tel:${STORE_INFO.primaryPhone}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0A4A26]/70 px-6 py-3.5 text-sm font-semibold text-[#FDFBF2] transition-colors hover:border-[#F3D06B] hover:bg-[#0A4A26]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/60 bg-[#0A4A26]/70 px-6 py-3.5 text-sm font-semibold text-[#FDFBF2] transition-all hover:-translate-y-0.5 hover:border-[#F3D06B] hover:bg-[#0A4A26]"
             >
               <Phone className="h-4 w-4 text-[#F3D06B]" />
-              <span>Call Us: {STORE_INFO.primaryPhone}</span>
+              <span className="tabular-nums">Call {STORE_INFO.primaryPhone}</span>
             </a>
           </div>
 
-          <div className="mt-8 flex flex-col gap-2.5 border-t border-[#D4AF37]/20 pt-5 text-xs text-[#FDFBF2]/80 sm:flex-row sm:items-center sm:gap-6 sm:text-sm">
+          <div className="mt-9 flex flex-col gap-3 border-t border-[#D4AF37]/20 pt-5 text-xs text-[#FDFBF2]/80 sm:flex-row sm:items-center sm:gap-6 sm:text-sm">
             <a
               href="#visit"
-              className="inline-flex items-center gap-2 hover:text-[#F3D06B] transition-colors"
+              className="inline-flex items-center gap-2 transition-colors hover:text-[#F3D06B]"
             >
               <MapPin className="h-4 w-4 shrink-0 text-[#F3D06B]" />
               <span>{STORE_INFO.shortAddress}</span>
@@ -64,10 +77,20 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right: Framed Signature Bowl Visual */}
+        {/* Right: Framed Signature Bowl Visual with subtle gold corner accents */}
         <div className="md:col-span-6 lg:col-span-6">
           <div className="relative mx-auto max-w-lg">
-            <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#0A4A26] p-2 shadow-2xl shadow-black/40">
+            {/* Subtle corner framing flourishes matching the SplashScreen motif */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2 -top-2 h-6 w-6 rounded-tl-xl border-l-2 border-t-2 border-[#F3D06B]/65"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-2 -right-2 h-6 w-6 rounded-br-xl border-b-2 border-r-2 border-[#F3D06B]/65"
+            />
+
+            <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#0A4A26]/80 p-2 shadow-2xl shadow-black/45">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
                 <Image
                   src="/images/hero-bowl.png"
@@ -76,6 +99,11 @@ export function Hero() {
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
+                />
+                {/* Soft bottom vignette for studio depth */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#053319]/45 to-transparent"
                 />
               </div>
             </div>

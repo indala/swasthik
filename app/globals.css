@@ -56,51 +56,102 @@
   }
 }
 
-/* Splash Screen Sequence */
+/* Splash Screen Sequence — layered sacred rings + Swastik + Ganesh sheen */
+@keyframes splashOuterRingSpin {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(32deg);
+  }
+}
+
 @keyframes splashSwastikSpinStop {
   0% {
     opacity: 0;
-    transform: scale(0.7) rotate(-180deg);
+    transform: scale(0.74) rotate(-135deg);
   }
-  18% {
+  20% {
     opacity: 1;
   }
-  62% {
+  60% {
     opacity: 1;
-    transform: scale(1.06) rotate(335deg);
+    transform: scale(1.03) rotate(348deg);
   }
   80% {
     opacity: 1;
     transform: scale(1) rotate(360deg);
   }
   100% {
-    opacity: 0.42;
-    transform: scale(1.08) rotate(360deg);
+    opacity: 0.88;
+    transform: scale(1) rotate(360deg);
   }
 }
 
 @keyframes splashGaneshZScale {
   0% {
     opacity: 0;
-    transform: scale(0.22);
-    filter: blur(6px);
+    transform: scale(0.6);
   }
-  58% {
+  65% {
     opacity: 1;
-    transform: scale(1.06);
-    filter: blur(0px);
+    transform: scale(1.04);
   }
   100% {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0px);
   }
 }
 
-@keyframes splashWordmarkRise {
+@keyframes splashMedallionSheen {
+  0% {
+    transform: translateX(-115%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes splashMoteFloat {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px) scale(0.6);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.1);
+  }
+}
+
+@keyframes splashDrawLine {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.3;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes splashFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
@@ -108,18 +159,18 @@
   }
 }
 
-@keyframes splashLineExpand {
+@keyframes splashBinduPop {
   0% {
     opacity: 0;
-    transform: scaleX(0);
+    transform: scale(0.5);
   }
   100% {
     opacity: 1;
-    transform: scaleX(1);
+    transform: scale(1);
   }
 }
 
-@keyframes splashHaloPulse {
+@keyframes splashTilakPop {
   0% {
     opacity: 0;
     transform: scale(0.75);
@@ -130,45 +181,183 @@
   }
 }
 
+@keyframes splashWordmarkRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.1em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.03em;
+  }
+}
+
+@keyframes splashGoldSheen {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes splashRuleExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashAuraGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+.splash-outer-ring {
+  opacity: 0;
+  animation: splashOuterRingSpin 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .splash-swastik {
-  animation: splashSwastikSpinStop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashSwastikSpinStop 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .splash-ganesh {
   opacity: 0;
-  animation: splashGaneshZScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+  animation: splashGaneshZScale 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
+}
+
+.splash-medallion-sheen {
+  animation: splashMedallionSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.78s forwards;
+}
+
+.splash-mote {
+  opacity: 0;
+  animation: splashMoteFloat 3.5s ease-in-out infinite;
+}
+
+.splash-fade-bindu {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splashBinduPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+}
+
+.splash-draw-arch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splashDrawLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+}
+
+.splash-draw-inner {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splashDrawLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+}
+
+.splash-draw-crest {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splashDrawLine 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+.splash-draw-detail {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splashDrawLine 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+.splash-fade-ornament {
+  opacity: 0;
+  animation: splashFadeIn 0.45s ease-out 1.38s forwards;
+}
+
+.splash-fade-tilak {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splashTilakPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.48s forwards;
+}
+
+.splash-aura {
+  opacity: 0;
+  animation: splashAuraGlow 2.4s ease-out 0.1s forwards;
 }
 
 .splash-wordmark {
   opacity: 0;
-  animation: splashWordmarkRise 0.7s ease-out 1.85s forwards;
+  animation: splashWordmarkRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards,
+    splashGoldSheen 1.5s ease-in-out 1.65s forwards;
 }
 
-.splash-line {
+.splash-shimmer-text {
+  background-image: linear-gradient(
+    110deg,
+    #c89b26 0%,
+    #f3d06b 32%,
+    #fff7d6 50%,
+    #f3d06b 68%,
+    #c89b26 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.splash-rule {
   opacity: 0;
-  animation: splashLineExpand 0.6s ease-out 2.0s forwards;
+  animation: splashRuleExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.52s forwards;
 }
 
 .splash-subtitle {
   opacity: 0;
-  animation: splashWordmarkRise 0.65s ease-out 2.1s forwards;
+  animation: splashFadeIn 0.5s ease-out 1.68s forwards;
 }
 
-.splash-halo {
+.splash-location {
   opacity: 0;
-  animation: splashHaloPulse 1.2s ease-out 1.15s forwards;
+  animation: splashFadeIn 0.45s ease-out 1.82s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .splash-outer-ring,
   .splash-swastik,
   .splash-ganesh,
+  .splash-medallion-sheen,
+  .splash-mote,
+  .splash-fade-bindu,
+  .splash-draw-arch,
+  .splash-draw-inner,
+  .splash-draw-crest,
+  .splash-draw-detail,
+  .splash-fade-ornament,
+  .splash-fade-tilak,
+  .splash-aura,
   .splash-wordmark,
-  .splash-line,
+  .splash-rule,
   .splash-subtitle,
-  .splash-halo {
+  .splash-location {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
