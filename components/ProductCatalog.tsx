@@ -235,7 +235,7 @@ export function ProductCatalog() {
         )}
 
         {/* Product Grid */}
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {visibleProducts.map((product, i) => {
             const inList = bagItems
               .filter((item) => item.productId === product.id)
@@ -254,7 +254,7 @@ export function ProductCatalog() {
                       src={product.image}
                       alt={`${product.name} (${product.localName}) — ${STORE_INFO.name} ${STORE_INFO.subtitle}`}
                       fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                     />
                     <div aria-hidden="true" className="absolute inset-0 flex overflow-hidden bg-[#053319]/70 p-3 text-[11px] leading-snug text-[#FDFBF2] opacity-0 transition-opacity duration-300 [text-shadow:0_1px_3px_rgb(0_0_0/0.7)] group-hover/photo:opacity-100 sm:text-xs">
@@ -301,22 +301,19 @@ export function ProductCatalog() {
 
               return (
                 <div className="p-4 sm:p-5">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F5EBD0]">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F5EBD0] [@media(max-height:520px)]:aspect-[5/2]">
                     <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 100vw, 28rem" className="object-cover" />
                     <button type="button" onClick={() => setOpenId(null)} aria-label="Close" className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#053319] text-[#F3D06B]">
                       <X className="h-5 w-5" />
                     </button>
                     {filteredProducts.length > 1 && (
                       <>
-                        <button type="button" onClick={() => step(-1)} aria-label="Previous item" className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#053319]/85 text-2xl text-[#F3D06B]">
+                        <button type="button" onClick={() => step(-1)} aria-label="Previous item" className="absolute left-0.5 top-1/2 flex transition-transform duration-150 active:scale-75 h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#053319]/85 text-2xl text-[#F3D06B]">
                           &lt;
                         </button>
-                        <button type="button" onClick={() => step(1)} aria-label="Next item" className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#053319]/85 text-2xl text-[#F3D06B]">
+                        <button type="button" onClick={() => step(1)} aria-label="Next item" className="absolute right-0.5 top-1/2 flex transition-transform duration-150 active:scale-75 h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#053319]/85 text-2xl text-[#F3D06B]">
                           &gt;
                         </button>
-                        <span aria-live="polite" className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#053319]/85 px-3 py-1 text-xs text-[#FDFBF2]">
-                          {openIndex + 1} of {filteredProducts.length}
-                        </span>
                       </>
                     )}
                   </div>

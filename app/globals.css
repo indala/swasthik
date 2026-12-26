@@ -519,3 +519,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .product-sheet[open] { animation: animationIn 0.25s ease-out; }
 @media (prefers-reduced-motion: reduce) { .product-sheet[open] { animation: none; } }
 #collection button:not(:disabled) { cursor: pointer; }
+
+/* Splash scales smoothly with the screen; older browsers keep the fixed steps above */
+@supports (zoom: tan(atan2(1px, 1px))) {
+  .splash-stage.splash-stage {
+    zoom: clamp(0.5, min(tan(atan2(100vw, 390px)), tan(atan2(100svh, 660px))), 3.3);
+  }
+}
