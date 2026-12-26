@@ -26,7 +26,7 @@ export function VisitSection() {
               </div>
               <div className="flex items-center gap-3">
                 <Clock className="h-5 w-5 shrink-0 text-[#F3D06B]" />
-                <p>{STORE_INFO.hours}</p>
+                <p>{STORE_INFO.hours}<br /><strong className="text-[#F3D06B]">{STORE_INFO.delivery}</strong></p>
               </div>
             </div>
 

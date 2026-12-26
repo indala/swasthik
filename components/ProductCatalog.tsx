@@ -186,8 +186,8 @@ export function ProductCatalog() {
         </div>
 
         {/* Product Grid */}
-        <div className="animate-on-scroll [animation:animationIn_0.7s_ease-out_0.12s_both] mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product) => {
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product, i) => {
             const activePack = getPackFor(product.id);
             const activeKey = makeBagKey(product.id, activePack);
             const activeQty = bag[activeKey]?.quantity ?? 0;
@@ -197,8 +197,12 @@ export function ProductCatalog() {
             );
 
             return (
+              <div
+                key={`${category}-${product.id}`}
+                style={{ animationDelay: `${(i % 3) * 0.15}s` }}
+                className="animate-on-scroll [animation:animationIn_0.7s_ease-out_both] grid"
+              >
               <article
-                key={product.id}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-[#D4AF37]/80 hover:shadow-lg"
               >
                 {/* Product Image */}
@@ -345,6 +349,7 @@ export function ProductCatalog() {
                   </div>
                 </div>
               </article>
+              </div>
             );
           })}
         </div>

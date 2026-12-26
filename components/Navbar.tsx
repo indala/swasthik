@@ -65,6 +65,11 @@ export function Navbar() {
           </a>
         </div>
       </div>
+      <nav aria-label="Section links" className="flex justify-between overflow-x-auto px-4 pb-2.5 text-xs font-medium whitespace-nowrap text-[#FDFBF2]/85 md:hidden">
+        {NAV_LINKS.map((link) => (
+          <a key={link.href} href={link.href}>{link.label}</a>
+        ))}
+      </nav>
     </header>
   );
 }
