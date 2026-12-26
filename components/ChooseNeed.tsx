@@ -7,7 +7,7 @@ const NEEDS = [
   {
     title: "Daily health and snacking",
     line: "A handful for mornings, tiffin boxes and evenings.",
-    ids: ["almonds", "walnuts", "pistachios", "dates", "anjeer"],
+    ids: ["almonds", "walnuts", "pistachios", "dates", "anjeer", "mixed-dry-fruits-jar"],
     paths: ["M8 34h48c-2 14-12 20-24 20S10 48 8 34Z", "M32 34C30 22 36 12 50 10c0 14-7 21-18 24", "M32 34c2-8 6-13 12-18"],
   },
   {

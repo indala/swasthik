@@ -219,6 +219,6 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/mixed-dry-fruits-jar.jpg",
     description:
       "Airtight jar packed with almonds, cashews, pistachios, walnuts, raisins, berries, and pumpkin seeds.",
-    highlights: ["Ready to gift or snack", "Freshly packed assortment"],
+    highlights: ["Ready to eat", "Freshly packed assortment"],
   },
 ];

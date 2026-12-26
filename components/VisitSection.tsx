@@ -37,7 +37,7 @@ export function VisitSection() {
                 href={STORE_INFO.mapsQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 text-xs font-bold text-[#053319] transition-colors hover:bg-[#F3D06B]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 text-xs font-bold text-[#053319] transition-colors hover:bg-[#F3D06B]"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 <span>Open in Google Maps</span>
@@ -46,7 +46,7 @@ export function VisitSection() {
                 href={visitWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 px-5 py-2.5 text-xs font-semibold text-[#FDFBF2] transition-colors hover:border-[#F3D06B] hover:bg-[#053319]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#D4AF37]/50 px-5 py-2.5 text-xs font-semibold text-[#FDFBF2] transition-colors hover:border-[#F3D06B] hover:bg-[#053319]"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#F3D06B]" />
                 <span>Message Us</span>
