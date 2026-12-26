@@ -4,7 +4,7 @@ import { BrandMark } from "@/components/BrandMark";
 
 const NAV_LINKS = [
   { href: "#collection", label: "Collection" },
-  { href: "#hampers", label: "Gift Hampers" },
+  // { href: "#hampers", label: "Gift Hampers" },
   { href: "#why-swasthik", label: "Why Us" },
   { href: "#visit", label: "Visit Store" },
 ];

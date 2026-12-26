@@ -37,9 +37,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#FDFBF2]/85 sm:text-lg">
-            Fresh-crop California almonds, whole W180 cashews, roasted
-            pistachios, Kashmiri walnuts, plump raisins, and soft dates—packed
-            with honest weights for daily nutrition and grand celebrations.
+            Hand-sorted almonds, whole cashews, roasted pistachios, walnuts,
+            plump raisins, and soft dates—packed with honest weights for daily
+            nutrition and gifting.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">

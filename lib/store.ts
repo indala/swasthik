@@ -30,17 +30,42 @@ export interface ProductItem {
   highlights: string[];
 }
 
+export interface OrderBagItem {
+  productId: string;
+  name: string;
+  localName: string;
+  packSize: PackSize;
+  quantity: number;
+}
+
+export function buildOrderBagWhatsAppUrl(items: OrderBagItem[]): string {
+  const lines = items.map(
+    (item, idx) =>
+      `${idx + 1}. ${item.name} (${item.localName}) — ${item.packSize} x ${item.quantity}`
+  );
+  const message = [
+    `Hi ${STORE_INFO.name} ${STORE_INFO.subtitle},`,
+    `Please share today's rates and availability for:`,
+    "",
+    ...lines,
+    "",
+    `Location: ${STORE_INFO.shortAddress}`,
+  ].join("\n");
+
+  return buildWhatsAppUrl(message);
+}
+
 export const PRODUCTS: ProductItem[] = [
   {
     id: "almonds",
     name: "Almonds",
     localName: "Badam",
     category: "Nuts",
-    grade: "California & Mamra",
+    grade: "Whole Kernels",
     image: "/images/almonds.png",
     description:
-      "Crunchy, oil-rich whole kernels selected for daily soaking, snacking, and traditional sweets.",
-    highlights: ["Rich in Vitamin E", "Uniform whole kernels"],
+      "Sorted whole almonds with a crisp bite for soaking, snacking, and sweets.",
+    highlights: ["Uniform whole size", "No broken pieces"],
   },
   {
     id: "cashews",
@@ -50,8 +75,8 @@ export const PRODUCTS: ProductItem[] = [
     grade: "Whole W180 / W240",
     image: "/images/cashews.png",
     description:
-      "Creamy, ivory-white whole cashews with a naturally sweet bite—ideal for curries, kheer, and gifting.",
-    highlights: ["Jumbo whole grade", "Naturally sweet crunch"],
+      "Creamy, ivory-white whole cashews for curries, payasam, and festive gifting.",
+    highlights: ["Whole jumbo grades", "Clean & sweet taste"],
   },
   {
     id: "pistachios",
@@ -61,19 +86,19 @@ export const PRODUCTS: ProductItem[] = [
     grade: "Roasted & Lightly Salted",
     image: "/images/pistachios.png",
     description:
-      "Vibrant green kernels inside naturally open shells, lightly roasted for an aromatic everyday snack.",
-    highlights: ["High protein snack", "Crisp roasted finish"],
+      "Naturally open-shell pistachios, lightly roasted and salted for everyday snacking.",
+    highlights: ["Evenly roasted", "Easy to shell"],
   },
   {
     id: "walnuts",
     name: "Walnuts",
     localName: "Akhrot",
     category: "Nuts",
-    grade: "Kashmiri Snow-White Halves",
+    grade: "Light Halves",
     image: "/images/walnuts.png",
     description:
-      "Fresh, non-bitter walnut halves packed with Omega-3 goodness for brain health and baking.",
-    highlights: ["Omega-3 rich", "Fresh harvest stock"],
+      "Clean, light-coloured walnut halves with a mild, non-bitter crunch for daily use.",
+    highlights: ["Fresh stock", "Minimal breakage"],
   },
   {
     id: "raisins",
@@ -83,18 +108,18 @@ export const PRODUCTS: ProductItem[] = [
     grade: "Golden & Black Seedless",
     image: "/images/raisins.png",
     description:
-      "Plump, sun-dried golden and black raisins with balanced sweetness for payasam, biryanis, and morning bowls.",
-    highlights: ["Zero added sugar", "Soft & plump"],
+      "Soft, seedless golden and black raisins for biryanis, kheer, and morning bowls.",
+    highlights: ["No added sugar", "Clean & stem-free"],
   },
   {
     id: "dates",
     name: "Dates",
     localName: "Khajoor",
     category: "Dried Fruits",
-    grade: "Medjool & Kimia",
+    grade: "Soft & Moist Varieties",
     image: "/images/dates.png",
     description:
-      "Soft, caramel-rich dates packed with natural iron and energy—a wholesome substitute for refined sugar.",
-    highlights: ["Natural energy boost", "Soft, moist texture"],
+      "Soft, naturally sweet dates with a rich texture for daily energy and sweets.",
+    highlights: ["Naturally sweet", "Freshly packed"],
   },
 ];

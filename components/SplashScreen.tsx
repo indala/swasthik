@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { STORE_INFO } from "@/lib/store";
+import Image from "next/image";
+import { PRODUCTS, STORE_INFO } from "@/lib/store";
 import { BrandMark } from "@/components/BrandMark";
 
-const SPLASH_FADE_START_MS = 3200;
-const SPLASH_UNMOUNT_MS = 3850;
+const SPLASH_FADE_START_MS = 4300;
+const SPLASH_UNMOUNT_MS = 4950;
 
 const GOLD_DUST = [
   { left: "16%", top: "76%", size: "h-1 w-1", delay: "0.2s", dur: "3.4s" },
@@ -220,8 +221,47 @@ export function SplashScreen() {
       <CornerFiligree className="absolute bottom-3.5 left-3.5 -rotate-90 sm:bottom-6.5 sm:left-6.5" />
 
       {/* Center Choreographed Stage */}
-      <div className="relative z-10 flex flex-col items-center">
+      <div className="splash-stage relative z-10 flex flex-col items-center">
         <div className="relative flex h-[20.5rem] w-[20.5rem] items-center justify-center sm:h-[23.5rem] sm:w-[23.5rem]">
+          {/* Lotus petal mandala */}
+          <svg
+            viewBox="0 0 360 360"
+            aria-hidden="true"
+            className="splash-petals absolute inset-0 h-full w-full text-[#F3D06B]"
+          >
+            {Array.from({ length: 24 }, (_, i) => (
+              <path
+                key={i}
+                d="M180 26 C194 44 192 60 180 74 C168 60 166 44 180 26 Z"
+                transform={`rotate(${i * 15} 180 180)`}
+                fill="currentColor"
+                fillOpacity="0.07"
+                stroke="currentColor"
+                strokeOpacity="0.4"
+                strokeWidth="0.8"
+              />
+            ))}
+          </svg>
+
+          {/* The six signature products around the emblem */}
+          {PRODUCTS.map((product, i) => {
+            const angle = ((i * 60 - 60) * Math.PI) / 180;
+            return (
+              <div
+                key={product.id}
+                aria-hidden="true"
+                style={{
+                  left: `${(50 + 47 * Math.cos(angle)).toFixed(2)}%`,
+                  top: `${(50 + 47 * Math.sin(angle)).toFixed(2)}%`,
+                  animationDelay: `${1.4 + i * 0.14}s`,
+                }}
+                className="splash-product absolute z-30 h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-[#F3D06B] shadow-[0_0_14px_rgba(243,208,107,0.45)] sm:h-14 sm:w-14"
+              >
+                <Image src={product.image} alt="" fill sizes="128px" loading="eager" className="object-cover" />
+              </div>
+            );
+          })}
+
           {/* Outer slowly orbiting sacred compass ring */}
           <div className="splash-outer-ring absolute inset-0 z-0 flex items-center justify-center">
             <SacredOuterRings />
@@ -237,7 +277,7 @@ export function SplashScreen() {
             <BrandMark animated compact className="h-[7.75rem] w-[7.75rem] sm:h-[8.75rem] sm:w-[8.75rem]" />
             <div
               aria-hidden="true"
-              className="splash-medallion-sheen pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(115deg,transparent_25%,rgba(255,247,214,0.36)_50%,transparent_75%)]"
+              className="splash-medallion-sheen pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_25%,rgba(255,247,214,0.36)_50%,transparent_75%)]"
             />
           </div>
         </div>
@@ -259,6 +299,10 @@ export function SplashScreen() {
 
           <p className="splash-location mt-2 text-[11px] tracking-[0.2em] uppercase text-[#F3D06B]/85">
             Gajuwaka, Visakhapatnam
+          </p>
+
+          <p className="splash-promise mt-4 font-display text-lg italic text-[#FDFBF2]/90">
+            Handpicked quality, honest weights
           </p>
         </div>
       </div>
