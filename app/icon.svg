@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Swasthik Dry Fruits &amp; Nuts">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0B5028"/>
+      <stop offset="62%" stop-color="#053319"/>
+      <stop offset="100%" stop-color="#021D0E"/>
+    </radialGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="-115" y1="-115" x2="115" y2="115">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="32%" stop-color="#F3D06B"/>
+      <stop offset="72%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9E7416"/>
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D06B" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F3D06B" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="vermilion" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E54D2E"/>
+      <stop offset="100%" stop-color="#9E1F10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded emerald badge -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="92" fill="none" stroke="url(#goldBorder)" stroke-width="6"/>
+
+  <!-- Upright clockwise traditional Swastik with tapered curved tips -->
+  <g transform="translate(256 256) scale(1.68)" fill="url(#gold)">
+    <!-- Top arm (curves right) -->
+    <path d="M-13 13 V-86 C-13 -98 -6 -104 6 -104 H66 C80 -104 94 -111 104 -122 C96 -96 79 -80 56 -80 H13 V13 Z"/>
+    <!-- Right arm (curves down) -->
+    <path d="M-13 -13 H86 C98 -13 104 -6 104 6 V66 C104 80 111 94 122 104 C96 96 80 79 80 56 V13 H-13 Z"/>
+    <!-- Bottom arm (curves left) -->
+    <path d="M13 -13 V86 C13 98 6 104 -6 104 H-66 C-80 104 -94 111 -104 122 C-96 96 -79 80 -56 80 H-13 V-13 Z"/>
+    <!-- Left arm (curves up) -->
+    <path d="M13 13 H-86 C-98 13 -104 6 -104 -6 V-66 C-104 -80 -111 -94 -122 -104 C-96 -96 -80 -79 -80 -56 V-13 H13 Z"/>
+
+    <!-- Four auspicious bindu dots -->
+    <circle cx="-48" cy="-48" r="14.5"/>
+    <circle cx="48" cy="-48" r="14.5"/>
+    <circle cx="48" cy="48" r="14.5"/>
+    <circle cx="-48" cy="48" r="14.5"/>
+  </g>
+
+  <!-- Subtle vermilion center diamond accent -->
+  <polygon points="256,238 274,256 256,274 238,256" fill="url(#vermilion)" stroke="#FFF7D6" stroke-width="2.5"/>
+</svg>

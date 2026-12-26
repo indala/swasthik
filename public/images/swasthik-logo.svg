@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Swasthik Dry Fruits &amp; Nuts emblem">
+  <defs>
+    <radialGradient id="sealBg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#0D5F31"/>
+      <stop offset="58%" stop-color="#053319"/>
+      <stop offset="100%" stop-color="#021D0E"/>
+    </radialGradient>
+    <linearGradient id="sealGold" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="30%" stop-color="#F3D06B"/>
+      <stop offset="70%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9E7416"/>
+    </linearGradient>
+    <linearGradient id="swastikGold" gradientUnits="userSpaceOnUse" x1="-110" y1="-110" x2="110" y2="110">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="30%" stop-color="#F3D06B"/>
+      <stop offset="70%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9E7416"/>
+    </linearGradient>
+    <linearGradient id="sealVermilion" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E54D2E"/>
+      <stop offset="100%" stop-color="#9E1F10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular emerald seal -->
+  <circle cx="256" cy="256" r="246" fill="url(#sealBg)" stroke="url(#sealGold)" stroke-width="7"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="url(#sealGold)" stroke-width="1.8" stroke-opacity="0.72"/>
+  <circle cx="256" cy="256" r="216" fill="none" stroke="url(#sealGold)" stroke-width="1.6" stroke-dasharray="2.5 11" stroke-linecap="round" stroke-opacity="0.78"/>
+
+  <!-- Cardinal temple diamond ticks -->
+  <g fill="url(#sealGold)">
+    <polygon points="256,22 263,34 256,46 249,34"/>
+    <polygon points="256,490 263,478 256,466 249,478"/>
+    <polygon points="22,256 34,249 46,256 34,263"/>
+    <polygon points="490,256 478,249 466,256 478,263"/>
+  </g>
+
+  <!-- Upright clockwise traditional Swastik with tapered curved tips -->
+  <g transform="translate(256 256) scale(1.38)" fill="url(#swastikGold)">
+    <!-- Top arm -->
+    <path d="M-12 12 V-82 C-12 -93 -5 -99 6 -99 H64 C78 -99 92 -106 102 -116 C94 -92 78 -77 56 -77 H12 V12 Z"/>
+    <!-- Right arm -->
+    <path d="M-12 -12 H82 C93 -12 99 -5 99 6 V64 C99 78 106 92 116 102 C92 94 77 78 77 56 V12 H-12 Z"/>
+    <!-- Bottom arm -->
+    <path d="M12 -12 V82 C12 93 5 99 -6 99 H-64 C-78 99 -92 106 -102 116 C-94 92 -78 77 -56 77 H-12 V-12 Z"/>
+    <!-- Left arm -->
+    <path d="M12 12 H-82 C-93 12 -99 5 -99 -6 V-64 C-99 -78 -106 -92 -116 -102 C-92 -94 -77 -78 -77 -56 V-12 H12 Z"/>
+
+    <!-- Specular inner spine highlights -->
+    <g fill="none" stroke="#FFF9DC" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.58">
+      <path d="M0 0 V-88 H62"/>
+      <path d="M0 0 H88 V62"/>
+      <path d="M0 0 V88 H-62"/>
+      <path d="M0 0 H-88 V-62"/>
+    </g>
+
+    <!-- Four auspicious bindu dots with subtle halo rings -->
+    <circle cx="-46" cy="-46" r="13"/>
+    <circle cx="46" cy="-46" r="13"/>
+    <circle cx="46" cy="46" r="13"/>
+    <circle cx="-46" cy="46" r="13"/>
+    <g fill="none" stroke="url(#sealGold)" stroke-width="1.2" stroke-opacity="0.52">
+      <circle cx="-46" cy="-46" r="20"/>
+      <circle cx="46" cy="-46" r="20"/>
+      <circle cx="46" cy="46" r="20"/>
+      <circle cx="-46" cy="46" r="20"/>
+    </g>
+  </g>
+
+  <!-- Subtle vermilion center diamond accent -->
+  <polygon points="256,240 272,256 256,272 240,256" fill="url(#sealVermilion)" stroke="#FFF7D6" stroke-width="2"/>
+</svg>
