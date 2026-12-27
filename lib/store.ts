@@ -10,7 +10,7 @@ export const STORE_INFO = {
   mapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3801.3706602790276!2d83.19695687492889!3d17.67994178325805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39690fa12e8967%3A0x75a59e0ab0c7cd60!2sSwasthik%20dry%20fruits%20and%20nuts!5e0!3m2!1sen!2sin!4v1797955501569!5m2!1sen!2sin",
   hours: "Open Daily: 9:00 AM – 9:30 PM",
-  delivery: "Free home delivery within 7 km",
+  delivery: "Free home delivery within 2 km",
 } as const;
 
 
