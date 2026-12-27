@@ -40,13 +40,30 @@ export function ScrollAnimator({
 
     observeAll();
 
-    const mutationObserver = new MutationObserver(() => observeAll());
+    let rafId: number | null = null;
+    const scheduleObserve = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        observeAll();
+      });
+    };
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.addedNodes.length > 0) {
+          scheduleObserve();
+          return;
+        }
+      }
+    });
     mutationObserver.observe(document.body, {
       childList: true,
       subtree: true,
     });
 
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       mutationObserver.disconnect();
       intersectionObserver.disconnect();
     };

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { PRODUCTS, STORE_INFO } from "@/lib/store";
 import { BrandMark } from "@/components/BrandMark";
 
+const SPLASH_READY_TIMEOUT_MS = 1600;
 const SPLASH_FADE_START_MS = 3300;
 const SPLASH_UNMOUNT_MS = 3950;
+const TOTAL_SPLASH_IMAGES = PRODUCTS.length;
 
 const GOLD_DUST = [
   { left: "16%", top: "76%", size: "h-1 w-1", delay: "0.2s", dur: "3.4s" },
@@ -153,27 +155,102 @@ function RefinedSwastikHalo() {
 }
 
 export function SplashScreen() {
-  const [phase, setPhase] = useState<"showing" | "fading" | "hidden">("showing");
+  const [phase, setPhase] = useState<"waiting" | "showing" | "fading" | "hidden">("waiting");
+  const imagesRef = useRef<Set<string>>(new Set());
+  const fontsReadyRef = useRef(false);
+  const startedRef = useRef(false);
+  const startSequenceRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.dataset.splash = "waiting";
 
-    const fadeTimer = window.setTimeout(() => {
-      setPhase("fading");
-    }, SPLASH_FADE_START_MS);
+    let fadeTimer: number | undefined;
+    let hideTimer: number | undefined;
+    let rafId: number | undefined;
+    let cancelled = false;
 
-    const hideTimer = window.setTimeout(() => {
-      document.body.style.overflow = previousOverflow;
-      setPhase("hidden");
-    }, SPLASH_UNMOUNT_MS);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const startSequence = () => {
+      if (cancelled || startedRef.current) return;
+      startedRef.current = true;
+
+      if (prefersReducedMotion) {
+        document.documentElement.dataset.splash = "done";
+        document.body.style.overflow = previousOverflow;
+        setPhase("hidden");
+        return;
+      }
+
+      // Wait one frame after flipping to "showing" so all animations start together cleanly
+      rafId = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        document.documentElement.dataset.splash = "showing";
+        setPhase("showing");
+
+        fadeTimer = window.setTimeout(() => {
+          document.documentElement.dataset.splash = "fading";
+          setPhase("fading");
+        }, SPLASH_FADE_START_MS);
+
+        hideTimer = window.setTimeout(() => {
+          document.documentElement.dataset.splash = "done";
+          document.body.style.overflow = previousOverflow;
+          setPhase("hidden");
+        }, SPLASH_UNMOUNT_MS);
+      });
+    };
+
+    startSequenceRef.current = startSequence;
+
+    const checkReady = () => {
+      if (fontsReadyRef.current && imagesRef.current.size >= TOTAL_SPLASH_IMAGES) {
+        startSequence();
+      }
+    };
+
+    // Wait for web fonts (Cormorant Garamond) so the wordmark never swaps mid-animation
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        fontsReadyRef.current = true;
+        checkReady();
+      });
+    } else {
+      fontsReadyRef.current = true;
+    }
+
+    // Never block slow connections longer than the safety timeout
+    const fallbackTimer = window.setTimeout(startSequence, SPLASH_READY_TIMEOUT_MS);
 
     return () => {
+      cancelled = true;
+      startSequenceRef.current = null;
+      window.clearTimeout(fallbackTimer);
       window.clearTimeout(fadeTimer);
       window.clearTimeout(hideTimer);
+      if (rafId !== undefined) window.cancelAnimationFrame(rafId);
       document.body.style.overflow = previousOverflow;
     };
   }, []);
+
+  const markImageReady = (id: string, img?: HTMLImageElement | null) => {
+    const finish = () => {
+      imagesRef.current.add(id);
+      if (fontsReadyRef.current && imagesRef.current.size >= TOTAL_SPLASH_IMAGES) {
+        startSequenceRef.current?.();
+      }
+    };
+
+    if (img && typeof img.decode === "function") {
+      img.decode().then(finish, finish);
+    } else {
+      finish();
+    }
+  };
 
   if (phase === "hidden") return null;
 
@@ -182,7 +259,8 @@ export function SplashScreen() {
       role="status"
       aria-live="polite"
       aria-label="Swasthik Dry Fruits & Nuts welcome screen"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_42%,#0B4F28_0%,#053319_52%,#021D0E_100%)] px-6 text-center transition-all duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      data-phase={phase}
+      className={`splash-root fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_42%,#0B4F28_0%,#053319_52%,#021D0E_100%)] px-6 text-center transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         phase === "fading"
           ? "pointer-events-none scale-[1.04] opacity-0"
           : "opacity-100"
@@ -255,9 +333,19 @@ export function SplashScreen() {
                   top: `${(50 + 47 * Math.sin(angle)).toFixed(2)}%`,
                   animationDelay: `${1.4 + i * 0.1}s`,
                 }}
-                className="splash-product absolute z-30 h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-[#F3D06B] shadow-[0_0_14px_rgba(243,208,107,0.45)] sm:h-14 sm:w-14"
+                className="splash-product absolute z-30 h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-[#F3D06B] bg-[#0A4A26] shadow-[0_0_14px_rgba(243,208,107,0.45)] sm:h-14 sm:w-14"
               >
-                <Image src={product.image} alt="" fill sizes="128px" loading="eager" className="object-cover" />
+                <Image
+                  src={product.image}
+                  alt=""
+                  fill
+                  sizes="56px"
+                  loading="eager"
+                  fetchPriority="high"
+                  onLoad={(e) => markImageReady(product.id, e.currentTarget)}
+                  onError={() => markImageReady(product.id)}
+                  className="object-cover"
+                />
               </div>
             );
           })}

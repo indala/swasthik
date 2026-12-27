@@ -29,13 +29,11 @@
 @keyframes animationIn {
   0% {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(2px);
+    transform: translate3d(0, 14px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -52,7 +50,6 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }
 
@@ -181,16 +178,33 @@
   }
 }
 
+/* Hold all splash choreography on frame 0 until fonts & product images are ready */
+.splash-root[data-phase="waiting"] .splash-stage,
+.splash-root[data-phase="waiting"] .splash-stage *,
+.splash-root[data-phase="waiting"] .splash-mote {
+  animation-play-state: paused !important;
+}
+
+.splash-root {
+  will-change: opacity, transform;
+}
+
+.splash-outer-ring,
+.splash-petals,
+.splash-product,
+.splash-ganesh,
+.splash-medallion-sheen {
+  will-change: transform, opacity;
+}
+
 @keyframes splashWordmarkRise {
   0% {
     opacity: 0;
-    transform: translateY(14px);
-    letter-spacing: 0.1em;
+    transform: translate3d(0, 14px, 0) scale(0.97);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
-    letter-spacing: 0.03em;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -263,8 +277,24 @@ main h2::after {
   color: #d4af37;
 }
 #collection, #why-swasthik {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+#collection > *, #why-swasthik > * {
+  position: relative;
+  z-index: 1;
+}
+#collection::before, #why-swasthik::before {
+  content: "";
+  position: absolute;
+  inset: -52px 0 0 -26px;
+  z-index: 0;
+  pointer-events: none;
   background-image: radial-gradient(rgba(212, 175, 55, 0.22) 1px, transparent 1.5px);
   background-size: 26px 26px;
+  will-change: transform;
+  animation: dotDrift 12s linear infinite;
 }
 #collection article, #why-swasthik .animate-on-scroll.rounded-2xl {
   border-radius: 9rem 9rem 1rem 1rem;
@@ -435,14 +465,29 @@ main h2::after {
 }
 
 
-/* Home page motion. Hero delays wait for the splash to fade (about 4.3s). */
+/* Home page motion. Hero waits for the splash to start fading (data-splash="fading"|"done"). */
 html { scroll-behavior: smooth; }
-.hero-line { display: block; animation: animationIn 0.7s ease-out 3.4s both; }
-.hero-line + .hero-line { animation-delay: 3.65s; }
+.hero-line {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
 .hero-glint {
   background-image: linear-gradient(110deg, #d4af37 0%, #f3d06b 35%, #fffdf0 50%, #f3d06b 65%, #d4af37 100%);
   background-size: 250% 100%;
-  animation: splashGoldSheen 1.4s ease-in-out 4.3s both;
+  background-position: 100% 50%;
+}
+html[data-splash="fading"] .hero-line,
+html[data-splash="done"] .hero-line {
+  animation: animationIn 0.7s ease-out 0.1s both;
+}
+html[data-splash="fading"] .hero-line + .hero-line,
+html[data-splash="done"] .hero-line + .hero-line {
+  animation-delay: 0.3s;
+}
+html[data-splash="fading"] .hero-glint,
+html[data-splash="done"] .hero-glint {
+  animation: splashGoldSheen 1.4s ease-in-out 0.7s both;
 }
 .need-card path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .need-card.animate path { animation: traceLine 0.8s ease-out 0.1s forwards; }
@@ -472,7 +517,8 @@ html { scroll-behavior: smooth; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-line, .hero-glint, .pin-drop, #why-swasthik .animate svg * { animation: none; }
+  .hero-line { opacity: 1; transform: none; animation: none !important; }
+  .hero-glint, .pin-drop, #why-swasthik .animate svg * { animation: none; }
   .need-card path { stroke-dashoffset: 0; animation: none !important; }
 }
 
@@ -482,7 +528,7 @@ main > section:first-child, #choose, #visit { position: relative; overflow: hidd
 main > section:first-child::after, #visit::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 -260px 0;
   pointer-events: none;
   background-image:
     radial-gradient(circle at 20% 30%, rgba(243,208,107,0.8) 1.5px, transparent 3px),
@@ -490,23 +536,34 @@ main > section:first-child::after, #visit::after {
     radial-gradient(circle at 45% 60%, rgba(255,244,194,0.5) 2px, transparent 4px);
   background-size: 220px 260px, 170px 210px, 310px 340px;
   opacity: 0.45;
+  will-change: transform;
   animation: dustRise 24s linear infinite;
 }
-#collection, #why-swasthik { animation: dotDrift 12s linear infinite; }
 
-@keyframes dustRise { to { background-position: 0 -260px, 0 -420px, 0 -340px; } }
-@keyframes dotDrift { to { background-position: 26px 52px; } }
+@keyframes dustRise {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -260px, 0); }
+}
+@keyframes dotDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(26px, 52px, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
-  main > section:first-child::after, #visit::after, #collection, #why-swasthik { animation: none; }
+  main > section:first-child::after, #visit::after, #collection::before, #why-swasthik::before { animation: none; }
 }
 
 /* Produce drawings: trace outline then texture, take a soft gold fill, keep floating */
 .fruit-field { position: absolute; inset: 0; display: block; pointer-events: none; }
-.fruit { position: absolute; fill: none; stroke: #d4af37; stroke-width: 1.4; stroke-linecap: round; opacity: 0.45; animation: fruitFloat 11s ease-in-out infinite alternate; }
+.fruit { position: absolute; fill: none; stroke: #d4af37; stroke-width: 1.4; stroke-linecap: round; opacity: 0.45; will-change: transform; animation: fruitFloat 11s ease-in-out infinite alternate; }
 #choose .fruit { stroke: #9e7416; }
 .fruit path { stroke-dasharray: 1; stroke-dashoffset: 1; fill: #d4af37; fill-opacity: 0; }
 .fruit-field.animate path { animation: traceLine 0.9s ease-in-out var(--step) forwards, fruitGlow 0.7s ease-out calc(var(--step) + 0.9s) forwards; }
-main > section:first-child .fruit-field.animate path { animation-delay: calc(var(--step) + 3.4s), calc(var(--step) + 4.3s); }
+main > section:first-child .fruit-field.animate path { animation-play-state: paused; }
+html[data-splash="fading"] main > section:first-child .fruit-field.animate path,
+html[data-splash="done"] main > section:first-child .fruit-field.animate path {
+  animation-play-state: running;
+  animation-delay: var(--step), calc(var(--step) + 0.9s);
+}
 @keyframes fruitGlow { to { fill-opacity: 0.07; } }
 @keyframes fruitFloat { from { translate: 0 -10px; transform: rotate(-6deg); } to { translate: 0 14px; transform: rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) {

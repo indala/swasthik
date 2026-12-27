@@ -58,7 +58,7 @@ export function Navbar() {
             href={quickWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#D4AF37] px-4 py-2.5 text-xs font-bold text-[#053319] shadow-sm transition-all hover:bg-[#F3D06B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D06B]"
+            className="inline-flex max-sm:hidden min-h-[40px] items-center gap-1.5 rounded-full bg-[#D4AF37] px-4 py-2.5 text-xs font-bold text-[#053319] shadow-sm transition-all hover:bg-[#F3D06B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3D06B]"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>WhatsApp Order</span>

@@ -11,7 +11,6 @@ import {
   X,
   ChevronUp,
   ChevronDown,
-  Info,
 } from "lucide-react";
 import {
   PRODUCTS,
@@ -174,10 +173,6 @@ export function ProductCatalog() {
               send one combined inquiry on WhatsApp—or message directly for a
               single item.
             </p>
-            <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#F5EBD0]/65 px-3 py-1 text-xs font-medium text-[#6E3F1D]">
-              <Info className="h-3.5 w-3.5 shrink-0 text-[#053319]" />
-              <span>Rates change daily with market stock; confirmed on WhatsApp.</span>
-            </div>
           </div>
 
           {/* Controls: Category Filter + Order Bag Trigger */}
